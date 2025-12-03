@@ -1,0 +1,213 @@
+<div class="container mt-4">
+  @if(model) {
+    <h3>Edit Inventory Item</h3>
+
+    @if(errors.length) {
+      <div class="alert alert-danger">
+        <ul>
+          @for(e of errors; track $index) {
+            <li>{{ e }}</li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if(successMessage) {
+      <div class="alert alert-success">
+        {{ successMessage }}
+      </div>
+    }
+
+    <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+
+    <!-- Basic Info -->
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <label class="form-label">Inventory ID</label>
+        <input
+          type="text"
+          class="form-control"
+          [value]="model.inventoryId || id"
+          disabled
+        />
+      </div>
+
+      <div class="col-md-6 mb-2">
+        <label class="form-label">Ingredient Name</label>
+        <input
+          type="text"
+          class="form-control"
+          name="ingredientName"
+          [(ngModel)]="model.ingredientName"
+          required
+          minlength="2"
+          maxlength="50"
+        />
+        @if(f.submitted && (!f.controls['ingredientName']?.valid)) {
+          <small class="text-danger">
+            Name is required (2-50 letters).
+          </small>
+        }
+      </div>
+    </div>
+
+    <!-- Category / Unit -->
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <label class="form-label">Category</label>
+        <select
+          class="form-control"
+          name="category"
+          [(ngModel)]="model.category"
+          required
+        >
+          <option value="" disabled>Select a category</option>
+          <option>Vegetables</option>
+          <option>Fruits</option>
+          <option>Meat</option>
+          <option>Dairy</option>
+          <option>Grains</option>
+          <option>Spices</option>
+          <option>Beverages</option>
+          <option>Frozen</option>
+          <option>Canned</option>
+          <option>Other</option>
+        </select>
+        @if(f.submitted && (!f.controls['category']?.valid)) {
+          <small class="text-danger">Category is required.</small>
+        }
+      </div>
+
+      <div class="col-md-6 mb-2">
+        <label class="form-label">Unit</label>
+        <select
+          class="form-control"
+          name="unit"
+          [(ngModel)]="model.unit"
+          required
+        >
+          <option value="" disabled>Select a unit</option>
+          <option>pcs</option>
+          <option>kg</option>
+          <option>g</option>
+          <option>liters</option>
+          <option>ml</option>
+          <option>cups</option>
+          <option>tbsp</option>
+          <option>tsp</option>
+          <option>dozen</option>
+        </select>
+        @if(f.submitted && (!f.controls['unit']?.valid)) {
+          <small class="text-danger">Unit is required.</small>
+        }
+      </div>
+    </div>
+
+    <!-- Quantity / Cost -->
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <label class="form-label">Quantity</label>
+        <input
+          type="number"
+          class="form-control"
+          name="quantity"
+          [(ngModel)]="model.quantity"
+          min="0.001"
+          step="0.001"
+          required
+        />
+        @if(f.submitted && (!f.controls['quantity']?.valid)) {
+          <small class="text-danger">Quantity is required (min 0.001).</small>
+        }
+      </div>
+
+      <div class="col-md-6 mb-2">
+        <label class="form-label">Cost ($)</label>
+        <input
+          type="number"
+          class="form-control"
+          name="cost"
+          [(ngModel)]="model.cost"
+          min="0.01"
+          max="999.99"
+          step="0.01"
+          required
+        />
+        @if(f.submitted && (!f.controls['cost']?.valid)) {
+          <small class="text-danger">Cost is required (0.01 - 999.99).</small>
+        }
+      </div>
+    </div>
+
+    <!-- Dates -->
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <label class="form-label">Purchase Date</label>
+        <input
+          type="date"
+          class="form-control"
+          name="purchaseDate"
+          [(ngModel)]="model.purchaseDate"
+          required
+        />
+        @if(f.submitted && (!f.controls['purchaseDate']?.valid)) {
+          <small class="text-danger">Purchase date is required.</small>
+        }
+      </div>
+
+      <div class="col-md-6 mb-2">
+        <label class="form-label">Expiration Date</label>
+        <input
+          type="date"
+          class="form-control"
+          name="expirationDate"
+          [(ngModel)]="model.expirationDate"
+        />
+
+        @if(model?.expirationDate) {
+        <div class="form-text mt-1">
+            @if(model.isExpired) {
+            <span class="badge text-bg-danger">Expired</span>
+            } @else if(model.expiringSoon) {
+            <span class="badge text-bg-warning">Expiring Soon</span>
+            } @else {
+            <span class="badge text-bg-success">Not Expired</span>
+            }
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="mb-3">
+      <label class="form-label">Location</label>
+      <select
+        class="form-control"
+        name="location"
+        [(ngModel)]="model.location"
+        required
+      >
+        <option value="" disabled>Select a location</option>
+        <option>Fridge</option>
+        <option>Freezer</option>
+        <option>Pantry</option>
+        <option>Counter</option>
+        <option>Cupboard</option>
+      </select>
+      @if(f.submitted && (!f.controls['location']?.valid)) {
+        <small class="text-danger">Location is required.</small>
+      }
+    </div>
+
+    <!-- Actions -->
+    <button type="submit" class="btn btn-success me-2">Update Item</button>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="router.navigate(['/inventory-list'])"
+      >
+        Cancel
+      </button>
+    </form>
+  }
+</div>

@@ -1,0 +1,103 @@
+<div class="container mt-4">
+  <h3>Inventory List</h3>
+  <button class="btn btn-primary mb-3" (click)="onAdd()">Add Inventory</button>
+
+  <!-- Filter -->
+  <div class="mb-3">
+    <input
+      class="form-control"
+      placeholder="Filter by category click on the column header for sorting"
+      [(ngModel)]="filterCategory"
+      (input)="loadInventory()"
+    />
+  </div>
+
+  <!-- Inventory Table -->
+  <table class="table table-striped table-bordered">
+    <thead>
+      <tr>
+        <th (click)="toggleSort('ingredientName')" style="cursor: pointer;">
+          Name
+          <span *ngIf="sortBy === 'ingredientName'">
+            {{ order === 'asc' ? '▲' : '▼' }} <!-- I Ignored the error it looks good :) -->
+          </span>
+        </th>
+        <th (click)="toggleSort('category')" style="cursor: pointer;">
+          Category
+          <span *ngIf="sortBy === 'category'">
+            {{ order === 'asc' ? '▲' : '▼' }}
+          </span>
+        </th>
+        <th>Quantity</th>
+        <th (click)="toggleSort('cost')" style="cursor: pointer;">
+          Cost
+          <span *ngIf="sortBy === 'cost'">
+            {{ order === 'asc' ? '▲' : '▼' }}
+          </span>
+        </th>
+        <th (click)="toggleSort('expirationDate')" style="cursor: pointer;">
+          Expires
+          <span *ngIf="sortBy === 'expirationDate'">
+            {{ order === 'asc' ? '▲' : '▼' }}
+          </span>
+        </th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (item of inventory; track item.inventoryId) {
+        <tr [class.table-danger]="item.isExpired" [class.table-warning]="item.expiringSoon">
+          <td>{{ item.ingredientName }}</td>
+          <td>{{ item.category }}</td>
+          <td>{{ item.quantity }} {{ item.unit }}</td>
+          <td>${{ item.cost }}</td>
+
+          <!-- Expiry with status badge -->
+          <td>
+            <span>{{ item.expirationDate | date }}</span>
+            @if (item.isExpired) {
+              <span class="badge text-bg-danger ms-1">Expired</span>
+            } @else if (item.expiringSoon) {
+              <span class="badge text-bg-warning ms-1">Expiring Soon</span>
+            } @else {
+              <span class="badge text-bg-success ms-1">Fresh</span>
+            }
+          </td>
+
+          <!-- Actions -->
+          <td>
+            <button class="btn btn-sm btn-warning me-1" (click)="onEdit(item.inventoryId)">
+              Edit
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="confirmDelete(deleteModal, item.inventoryId)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <!-- Stats -->
+  <div class="alert alert-info mt-3">
+    <strong>Total:</strong> {{ stats?.totalItems }} items |
+    <strong>Value:</strong> ${{ stats?.totalValue }} |
+    <strong>Low stock:</strong> {{ stats?.lowStockCount }}
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<ng-template #deleteModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Delete Confirmation</h5>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    Are you sure you want to delete this inventory item?
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-danger" (click)="modal.close('yes')">Yes, Delete</button>
+    <button class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+  </div>
+</ng-template>

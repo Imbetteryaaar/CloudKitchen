@@ -1,0 +1,198 @@
+<div class="container mt-4">
+  <h3>Add Recipe</h3>
+
+  @if (errors.length > 0) {
+    <div class="alert alert-danger">
+      <ul>
+        @for (e of errors; track $index) {
+          <li>{{ e }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (successMessage) {
+    <div class="alert alert-success">
+      {{ successMessage }}
+    </div>
+  }
+
+  <form>
+    <div class="mb-2">
+      <label>Title</label>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="title"
+        name="title"
+        required
+      />
+    </div>
+
+    <div class="mb-2">
+      <label>Chef</label>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="chef"
+        name="chef"
+      />
+    </div>
+
+    <div class="mb-2">
+      <label>Cuisine Type</label>
+      <select
+        class="form-control"
+        [(ngModel)]="cuisineType"
+        name="cuisineType"
+      >
+        @for (type of cuisineTypes; track type) {
+          <option [value]="type">{{ type }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="mb-2">
+      <label>Meal Type</label>
+      <select
+        class="form-control"
+        [(ngModel)]="mealType"
+        name="mealType"
+      >
+        @for (meal of mealTypes; track meal) {
+          <option [value]="meal">{{ meal }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="mb-2">
+      <label>Prep Time (minutes)</label>
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="prepTime"
+        name="prepTime"
+        min="1"
+        max="480"
+      />
+    </div>
+
+    <div class="mb-2">
+      <label>Servings</label>
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="servings"
+        name="servings"
+        min="1"
+        max="20"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label>Difficulty</label>
+      <select
+        class="form-control"
+        [(ngModel)]="difficulty"
+        name="difficulty"
+      >
+        <option>Easy</option>
+        <option>Medium</option>
+        <option>Hard</option>
+      </select>
+    </div>
+
+    <!-- Ingredients Section -->
+    <div class="mb-3">
+      <label>Ingredients</label>
+      @for (ing of ingredients; track $index) {
+        <div class="row mb-2">
+          <div class="col-md-4">
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="ing.name"
+              name="name{{ $index }}"
+              placeholder="Name"
+            />
+          </div>
+          <div class="col-md-3">
+            <input
+              type="number"
+              class="form-control"
+              [(ngModel)]="ing.quantity"
+              name="qty{{ $index }}"
+              placeholder="Quantity"
+            />
+          </div>
+          <div class="col-md-3">
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="ing.unit"
+              name="unit{{ $index }}"
+              placeholder="Unit"
+            />
+          </div>
+          <div class="col-md-2 text-end">
+            <button
+              type="button"
+              class="btn btn-danger btn-sm"
+              (click)="removeIngredient($index)"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+      }
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        (click)="addIngredient()"
+      >
+        + Add Ingredient
+      </button>
+    </div>
+
+    <!-- Instructions Section -->
+    <div class="mb-3">
+      <label>Instructions</label>
+@for (step of instructions; track trackByIndex($index)) {
+        <div class="row mb-2">
+          <div class="col-md-10">
+            <textarea
+              class="form-control"
+              [(ngModel)]="instructions[$index]"
+              name="step{{ $index }}"
+              placeholder="Step {{ $index + 1 }}"
+            ></textarea>
+          </div>
+          <div class="col-md-2 text-end">
+            <button
+              type="button"
+              class="btn btn-danger btn-sm"
+              (click)="removeInstruction($index)"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+      }
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        (click)="addInstruction()"
+      >
+        + Add Step
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-success"
+      (click)="onSave()"
+    >
+      Save Recipe
+    </button>
+  </form>
+</div>

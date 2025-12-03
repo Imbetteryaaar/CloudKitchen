@@ -1,0 +1,78 @@
+<div class="container mt-4">
+  <h3>All Recipes</h3>
+  <button class="btn btn-primary mb-3" routerLink="/add-recipe">
+    Add New Recipe
+  </button>
+
+  <table class="table table-striped table-hover align-middle">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Chef</th>
+        <th>Cuisine</th>
+        <th>Meal Type</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (recipe of recipes; track recipe) {
+        <tr>
+          <td>{{ recipe.recipeId }}</td>
+          <td>{{ recipe.title }}</td>
+          <td>{{ recipe.chef }}</td>
+          <td>{{ recipe.cuisineType }}</td>
+          <td>{{ recipe.mealType }}</td>
+          <td>
+            <button
+              class="btn btn-sm btn-info me-1"
+              (click)="onView(recipe.recipeId)"
+            >
+              View
+            </button>
+            <button
+              class="btn btn-sm btn-warning me-1"
+              (click)="onEdit(recipe.recipeId)"
+            >
+              Edit
+            </button>
+            <button
+              class="btn btn-sm btn-danger"
+              (click)="onDelete(recipe.recipeId)"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+
+        <tr class="table-light">
+          <td colspan="6">
+            <strong>Ingredients:</strong>
+            @if (recipe.ingredients?.length > 0) {
+              <ul>
+                @for (ing of recipe.ingredients; track ing) {
+                  <li>
+                    {{ ing.name }} - {{ ing.quantity }} {{ ing.unit }}
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p>No ingredients listed.</p>
+            }
+
+            <strong>Instructions:</strong>
+            @if (recipe.instructions?.length > 0) {
+              <ol>
+                @for (step of recipe.instructions; track $index) {
+                  <li>{{ step }}</li>
+                }
+              </ol>
+            } @else {
+              <p>No instructions provided.</p>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

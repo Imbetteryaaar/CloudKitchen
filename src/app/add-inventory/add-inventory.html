@@ -1,0 +1,123 @@
+<div class="container mt-4">
+  <h3>Add Inventory</h3>
+
+  @if (errorMessages.length) {
+    <div class="alert alert-danger">
+      <ul>
+        @for (msg of errorMessages; track $index) {
+          <li>{{ msg }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (successMessage) {
+    <div class="alert alert-success">{{ successMessage }}</div>
+  }
+
+  <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+    <div class="mb-3">
+      <label>Ingredient Name</label>
+      <input
+        class="form-control"
+        name="ingredientName"
+        [(ngModel)]="model.ingredientName"
+        required
+        minlength="2"
+        maxlength="50"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label>Category</label>
+      <select
+        class="form-control"
+        name="category"
+        [(ngModel)]="model.category"
+        required
+      >
+        <option value="" disabled>Select</option>
+        @for (c of ['Vegetables','Fruits','Meat','Dairy','Grains','Spices','Beverages','Frozen','Canned','Other']; track c) {
+          <option>{{ c }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Quantity</label>
+      <input
+        type="number"
+        class="form-control"
+        name="quantity"
+        [(ngModel)]="model.quantity"
+        required
+        min="0.001"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label>Unit</label>
+      <select
+        class="form-control"
+        name="unit"
+        [(ngModel)]="model.unit"
+        required
+      >
+        @for (u of ['pcs','kg','g','liters','ml','cups','tbsp','tsp','dozen']; track u) {
+          <option>{{ u }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Cost ($)</label>
+      <input
+        type="number"
+        class="form-control"
+        name="cost"
+        [(ngModel)]="model.cost"
+        required
+        min="0.01"
+        max="999.99"
+        step="0.01"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label>Purchase Date</label>
+      <input
+        type="date"
+        class="form-control"
+        name="purchaseDate"
+        [(ngModel)]="model.purchaseDate"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label>Expiration Date</label>
+      <input
+        type="date"
+        class="form-control"
+        name="expirationDate"
+        [(ngModel)]="model.expirationDate"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label>Location</label>
+      <select
+        class="form-control"
+        name="location"
+        [(ngModel)]="model.location"
+        required
+      >
+        @for (l of ['Fridge','Freezer','Pantry','Counter','Cupboard']; track l) {
+          <option>{{ l }}</option>
+        }
+      </select>
+    </div>
+
+    <button class="btn btn-primary" [disabled]="!f.valid">Save</button>
+  </form>
+</div>

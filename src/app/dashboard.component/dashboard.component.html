@@ -1,0 +1,77 @@
+<!-- Full-width Header -->
+<header class="text-center full-width-header">
+  <img src="assets/recipeHub.png" alt="Recipe Hub Logo" class="logo" />
+
+  @if (user) {
+    <h1>Hi {{ user.fullname }}, welcome back!</h1>
+    <p>Email: {{ user.email }}</p>
+  } @else {
+    <h1>Hi there! Welcome to Recipe Hub.</h1>
+    <p>
+      Please <a routerLink="/login">login</a> or
+      <a routerLink="/register">register</a>.
+    </p>
+  }
+
+  <h2>Quick Links</h2>
+  <p>Created by <strong>Gaurav Agarwal - 34380884</strong></p>
+</header>
+
+<!-- Main content inside container -->
+<div class="container mt-4">
+  <main>
+    <div class="columns">
+      <!-- Recipes -->
+      <div class="column">
+        <h3>Recipe Features</h3>
+        <ul>
+          <li><a routerLink="/list-recipe">View All Recipes</a></li>
+          <li><a routerLink="/add-recipe">Add New Recipe</a></li>
+        </ul>
+      </div>
+
+      <!-- Inventory -->
+      <div class="column">
+        <h3>Inventory Features</h3>
+        <ul>
+          <li><a routerLink="/inventory-list">View All Inventory Items</a></li>
+          <li><a routerLink="/add-inventory">Add New Inventory Item</a></li>
+        </ul>
+      </div>
+
+      <!-- User -->
+      <div class="column">
+        <h3>User Features</h3>
+        <ul>
+          @if (!user) {
+            <li><a routerLink="/register">Register</a></li>
+            <li><a routerLink="/login">Login</a></li>
+          } @else {
+            <li>
+              <button class="btn btn-link p-0" (click)="logout()">Logout</button>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Stats Section -->
+    <section class="stats mt-4">
+      <h2>App Statistics</h2>
+      <ul>
+        <li>Total Recipes: {{ recipeCount }}</li>
+        <li>Total Inventory Items: {{ inventoryCount }}</li>
+        <li>Total Users: {{ userCount }}</li>
+      </ul>
+    </section>
+
+    <p class="text-center mt-4">
+      Organize your recipes, manage your ingredients, and plan meals with ease!
+    </p>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center mt-4">
+    <p>Recipe Hub</p>
+  </footer>
+</div>

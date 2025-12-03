@@ -1,0 +1,47 @@
+<div class="container mt-4">
+  <h3>Delete Recipe</h3>
+  <p>
+    Are you sure you want to delete recipe
+    <strong>{{ recipeId }}</strong>?
+  </p>
+
+  <!-- Button that opens modal -->
+  <button
+    type="button"
+    class="btn btn-danger me-2"
+    (click)="openConfirmationDialog(confirmModal)">
+    Delete Recipe
+  </button>
+  <button type="button" class="btn btn-secondary" (click)="goBack()">
+    Cancel
+  </button>
+</div>
+
+<ng-template #confirmModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Confirm Deletion</h4>
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="modal.dismiss('Cross click')">
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <p>
+      Are you sure you want to permanently delete recipe
+      <strong>{{ recipeId }}</strong>?
+    </p>
+    <p><small class="text-muted">This action cannot be undone.</small></p>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-danger" (click)="modal.close('yes')">
+      Yes, Delete
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="modal.close('no')">
+      Cancel
+    </button>
+  </div>
+</ng-template>
